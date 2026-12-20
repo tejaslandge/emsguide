@@ -234,6 +234,154 @@
         color: var(--muted);
         padding-bottom: 40px;
       }
+
+      /* Improve touch targets and keyboard focus on every viewport. */
+      a,
+      button,
+      summary {
+        -webkit-tap-highlight-color: transparent;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid rgba(11, 94, 215, 0.35);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 768px) {
+        header {
+          padding: 36px 20px 32px;
+        }
+        header h1 {
+          font-size: clamp(29px, 9vw, 40px);
+          line-height: 1.15;
+        }
+        header p {
+          font-size: 16px;
+          line-height: 1.55;
+        }
+        nav {
+          box-shadow: 0 4px 14px rgba(31, 55, 78, 0.08);
+        }
+        nav .wrap {
+          padding: 8px 12px;
+          gap: 4px;
+          scrollbar-width: none;
+          scroll-snap-type: x proximity;
+        }
+        nav .wrap::-webkit-scrollbar {
+          display: none;
+        }
+        nav a {
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          padding: 8px 12px;
+          scroll-snap-align: start;
+        }
+        main {
+          padding: 20px 14px 56px;
+        }
+        section {
+          padding: 22px 18px;
+          margin-bottom: 16px;
+          border-radius: 12px;
+        }
+        h2 {
+          font-size: 24px;
+          line-height: 1.25;
+        }
+        h3 {
+          font-size: 19px;
+          line-height: 1.35;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          padding: 14px;
+        }
+        pre {
+          padding: 52px 16px 16px;
+          border-radius: 8px;
+          -webkit-overflow-scrolling: touch;
+        }
+        pre code {
+          font-size: 12px;
+        }
+        .copy {
+          min-width: 62px;
+          min-height: 36px;
+          top: 8px;
+          right: 8px;
+        }
+        table {
+          display: block;
+          overflow-x: auto;
+          max-width: 100%;
+          -webkit-overflow-scrolling: touch;
+          white-space: nowrap;
+        }
+        th,
+        td {
+          padding: 10px;
+        }
+        summary {
+          min-height: 48px;
+          display: flex;
+          align-items: center;
+          padding: 12px 14px;
+        }
+        details > div {
+          padding: 0 12px 12px;
+        }
+        .steps li {
+          padding-left: 46px;
+        }
+        .warning,
+        .ok,
+        .output {
+          padding: 14px;
+        }
+        img {
+          height: auto;
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 420px) {
+        header {
+          padding: 30px 16px 28px;
+        }
+        main {
+          padding-inline: 10px;
+        }
+        section {
+          padding: 20px 14px;
+        }
+        h2 {
+          font-size: 22px;
+        }
+        h3 {
+          font-size: 18px;
+        }
+        .steps li {
+          padding-left: 42px;
+        }
+        .steps li::before {
+          width: 30px;
+          height: 30px;
+        }
+        code:not(pre code) {
+          overflow-wrap: anywhere;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1699,7 +1847,7 @@ body {
         <br />
 
         <img
-          src="output2.png"
+          src="output2.webp"
           style="border-radius: 20px"
           width="100%"
           alt="Output Image"
