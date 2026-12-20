@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Management System - Full Guide</title>
+    <style>
+      :root {
+        --bg: #eef3f8;
+        --surface: #fff;
+        --ink: #17202a;
+        --muted: #5d6b78;
+        --accent: #0b5ed7;
+        --accent2: #0d9488;
+        --line: #d8e2ec;
+        --code: #111827;
+        --code-ink: #e5e7eb;
+        --warn: #fff4d6;
+        --warn-ink: #7a4b00;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.65;
+      }
+      header {
+        color: #fff;
+        background: linear-gradient(135deg, #123f73, #0b5ed7 55%, #0d9488);
+        padding: 56px 24px;
+      }
+      header .wrap,
+      main {
+        max-width: 1180px;
+        margin: auto;
+      }
+      header h1 {
+        margin: 0 0 10px;
+        font-size: clamp(32px, 5vw, 52px);
+      }
+      header p {
+        max-width: 760px;
+        margin: 0;
+        opacity: 0.92;
+        font-size: 18px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(8px);
+      }
+      nav .wrap {
+        max-width: 1180px;
+        margin: auto;
+        padding: 10px 24px;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+      }
+      nav a {
+        color: #274b70;
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 7px 10px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+      nav a:hover {
+        background: #e8f1ff;
+      }
+      main {
+        padding: 32px 24px 80px;
+      }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 28px;
+        margin: 0 0 24px;
+        box-shadow: 0 8px 24px rgba(31, 55, 78, 0.06);
+      }
+      h2 {
+        margin-top: 0;
+        color: #123f73;
+        font-size: 28px;
+      }
+      h3 {
+        margin: 26px 0 8px;
+        color: #254c75;
+      }
+      h4 {
+        margin: 18px 0 6px;
+      }
+      code:not(pre code) {
+        background: #eef4fa;
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #7c2d12;
+      }
+      pre {
+        position: relative;
+        margin: 12px 0 18px;
+        padding: 18px;
+        border-radius: 10px;
+        background: var(--code);
+        color: var(--code-ink);
+        overflow: auto;
+        line-height: 1.45;
+      }
+      pre code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 13px;
+      }
+      .copy {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        border: 0;
+        border-radius: 6px;
+        padding: 5px 9px;
+        cursor: pointer;
+        color: #fff;
+        background: #334155;
+      }
+      .copy:hover {
+        background: #475569;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        background: #f8fbff;
+      }
+      .card strong {
+        display: block;
+        color: #123f73;
+      }
+      .warning {
+        padding: 14px 16px;
+        border-left: 5px solid #f59e0b;
+        background: var(--warn);
+        color: var(--warn-ink);
+        border-radius: 8px;
+      }
+      .ok {
+        padding: 14px 16px;
+        border-left: 5px solid #10b981;
+        background: #ecfdf5;
+        color: #065f46;
+        border-radius: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 9px 11px;
+        text-align: left;
+      }
+      th {
+        background: #edf5ff;
+      }
+      details {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin: 12px 0;
+      }
+      summary {
+        cursor: pointer;
+        padding: 12px 14px;
+        font-weight: 700;
+        background: #f3f7fb;
+      }
+      details[open] summary {
+        border-bottom: 1px solid var(--line);
+      }
+      details > div {
+        padding: 0 14px 14px;
+      }
+      .steps {
+        counter-reset: step;
+        padding-left: 0;
+        list-style: none;
+      }
+      .steps li {
+        counter-increment: step;
+        position: relative;
+        padding: 0 0 18px 50px;
+      }
+      .steps li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--accent);
+        font-weight: 700;
+      }
+      .output {
+        border: 1px solid #a7c4e8;
+        background: #eef6ff;
+        border-radius: 10px;
+        padding: 16px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding-bottom: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>Employee Management System</h1>
+        <p>
+          Backend + Frontend + MySQL ka complete guide. Is page mein project
+          files, full source code, SQL, run commands aur expected output sab
+          diya gaya hai.
+        </p>
+      </div>
+    </header>
+
+    <nav>
+      <div class="wrap">
+        <a href="#overview">Overview</a>
+        <a href="#prerequisites">Prerequisites</a>
+        <a href="#files">Files</a>
+        <a href="#sql">SQL</a>
+        <a href="#backend">Backend</a>
+        <a href="#frontend">Frontend</a>
+        <a href="#run">Run</a>
+        <a href="#output">Output</a>
+        <a href="#troubleshoot">Troubleshoot</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="overview">
+        <h2>1. Project Overview</h2>
+        <div class="grid">
+          <div class="card">
+            <strong>Backend</strong>Spring Boot 4.2.1, Java 17, Spring Security,
+            JWT, JPA
+          </div>
+          <div class="card">
+            <strong>Database</strong>MySQL, database name <code>testDB</code>
+          </div>
+          <div class="card"><strong>Frontend</strong>React 18 + Vite 5</div>
+          <div class="card">
+            <strong>Ports</strong>Backend <code>8080</code>, Frontend
+            <code>5173</code>
+          </div>
+        </div>
+        <p>
+          Flow: React login <code>/login</code> → backend JWT token → React
+          token localStorage mein save karta hai → employee CRUD APIs
+          <code>/employees</code> par Authorization header ke saath call hoti
+          hain.
+        </p>
+      </section>
+
+      <section id="prerequisites">
+        <h2>2. Prerequisites</h2>
+        <ul>
+          <li>Java JDK 17 ya latest LTS</li>
+          <li>MySQL Server + MySQL Workbench ya mysql CLI</li>
+          <li>Node.js 18+ aur npm</li>
+          <li>VS Code ya koi terminal</li>
+        </ul>
+        <h3>Verify installation</h3>
+        <pre><code>java -version
+mysql --version
+node --version
+npm --version</code><button class="copy">Copy</button></pre>
+        <div class="warning">
+          <strong>Important:</strong> Database password source file mein
+          hardcoded na rakhein. Guide ke placeholder ko apne actual MySQL
+          password se replace karein, ya environment variable use karein.
+        </div>
+      </section>
+
+      <section id="files">
+        <h2>3. Project File Map</h2>
+        <pre><code>employee-mgmt-system/
+├── guide.html
+├── backend/
+│   ├── pom.xml
+│   ├── mvnw
+│   ├── mvnw.cmd
+│   └── src/main/
+│       ├── java/com/example/demo/
+│       │   ├── DemoApplication.java
+│       │   ├── Employee.java
+│       │   ├── EmployeeRepository.java
+│       │   ├── EmployeeController.java
+│       │   ├── User.java
+│       │   ├── UserRepository.java
+│       │   ├── JwtService.java
+│       │   └── SecurityConfig.java
+│       └── resources/application.properties
+└── frontend/
+    ├── package.json
+    ├── vite.config.js
+    ├── index.html
+    └── src/
+        ├── main.jsx
+        ├── App.jsx
+        ├── Login.jsx
+        ├── api.js
+        ├── App.css
+        └── index.css</code><button class="copy">Copy</button></pre>
+      </section>
+
+      <section id="sql">
+        <h2>4. MySQL SQL</h2>
+        <p>
+          MySQL Workbench ya mysql CLI mein ye SQL run karein. JPA
+          <code>ddl-auto=update</code> ke saath tables automatically create kar
+          sakta hai; manual SQL safe setup ke liye bhi diya gaya hai.
+        </p>
+        <h3>Database + tables</h3>
+        <pre><code>CREATE DATABASE IF NOT EXISTS testDB
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE testDB;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS employee (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  name VARCHAR(150),
+  department VARCHAR(150),
+  salary DOUBLE,
+  PRIMARY KEY (id)
+);</code><button class="copy">Copy</button></pre>
+
+        <h3>Login user seed</h3>
+        <p>
+          Ye seed user ka password <code>password</code> hai. BCrypt hash
+          already encoded hai.
+        </p>
+        <pre><code>INSERT INTO users (name, email, password)
+VALUES (
+  'Admin',
+  'admin@example.com',
+  '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy'
+)
+ON DUPLICATE KEY UPDATE
+  name = VALUES(name),
+  password = VALUES(password);</code><button class="copy">Copy</button></pre>
+
+        <h3>Sample employees</h3>
+        <pre><code>INSERT INTO employee (name, department, salary)
+VALUES
+  ('Rahul Sharma', 'Engineering', 75000),
+  ('Priya Singh', 'HR', 62000),
+  ('Aman Verma', 'Finance', 68000);</code><button class="copy">Copy</button></pre>
+
+        <h3>Verify SQL</h3>
+        <pre><code>SELECT * FROM users;
+SELECT * FROM employee;</code><button class="copy">Copy</button></pre>
+        <div class="warning">
+          Production mein seed password change karein. Password plain-text
+          database mein store na karein; backend BCrypt hash use karta hai.
+        </div>
+      </section>
+
+      <section id="backend">
+        <h2>5. Backend Files + Code</h2>
+        <p>
+          Backend folder mein terminal open karein. Windows par
+          <code>mvnw.cmd</code> use karein.
+        </p>
+
+        <h3>backend/pom.xml</h3>
+        <details open>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;4.2.1&lt;/version&gt;
+    &lt;relativePath/&gt;
+  &lt;/parent&gt;
+  &lt;groupId&gt;com.example&lt;/groupId&gt;
+  &lt;artifactId&gt;demo&lt;/artifactId&gt;
+  &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+  &lt;properties&gt;
+    &lt;java.version&gt;17&lt;/java.version&gt;
+  &lt;/properties&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;com.mysql&lt;/groupId&gt;
+      &lt;artifactId&gt;mysql-connector-j&lt;/artifactId&gt;
+      &lt;scope&gt;runtime&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+      &lt;artifactId&gt;jjwt-api&lt;/artifactId&gt;
+      &lt;version&gt;0.12.6&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+      &lt;artifactId&gt;jjwt-impl&lt;/artifactId&gt;
+      &lt;version&gt;0.12.6&lt;/version&gt;
+      &lt;scope&gt;runtime&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+      &lt;artifactId&gt;jjwt-jackson&lt;/artifactId&gt;
+      &lt;version&gt;0.12.6&lt;/version&gt;
+      &lt;scope&gt;runtime&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+  &lt;build&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>backend/src/main/resources/application.properties</h3>
+        <details open>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>spring.application.name=backend
+
+spring.datasource.url=jdbc:mysql://localhost:3306/testDB
+spring.datasource.username=root
+spring.datasource.password=<code style="color: #10b981;">YOUR_MYSQL_PASSWORD</code> 
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>DemoApplication.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>Employee.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "employee")
+public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String department;
+    private Double salary;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getDepartment() { return department; }
+    public void setDepartment(String department) { this.department = department; }
+    public Double getSalary() { return salary; }
+    public void setSalary(Double salary) { this.salary = salary; }
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>EmployeeRepository.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EmployeeRepository extends JpaRepository&lt;Employee, Long&gt; {
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>User.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "users")
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private String name;
+    private String email;
+    private String password;
+
+    public User() {}
+
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>UserRepository.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository&lt;User, Integer&gt; {
+    Optional&lt;User&gt; findByEmail(String email);
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>JwtService.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.stereotype.Component;
+import javax.crypto.SecretKey;
+import java.util.Date;
+
+@Component
+public class JwtService {
+    private final String SECRET =
+        "my-super-secret-key-for-jwt-token-generation-123456";
+
+    private SecretKey getKey() {
+        return Keys.hmacShaKeyFor(SECRET.getBytes());
+    }
+
+    public String generateToken(String email) {
+        return Jwts.builder()
+            .subject(email)
+            .issuedAt(new Date())
+            .expiration(new Date(System.currentTimeMillis() + 86400000))
+            .signWith(getKey())
+            .compact();
+    }
+
+    public String extractEmail(String token) {
+        return Jwts.parser()
+            .verifyWith(getKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload()
+            .getSubject();
+    }
+
+    public boolean validateToken(String token) {
+        try {
+            extractEmail(token);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>EmployeeController.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+
+@Component
+class MyFilter extends OncePerRequestFilter {
+    private final JwtService jwtService;
+
+    public MyFilter(JwtService jwtService) {
+        this.jwtService = jwtService;
+    }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return request.getRequestURI().equals("/login")
+            || request.getMethod().equals("OPTIONS");
+    }
+
+    @Override
+    protected void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain chain
+    ) throws ServletException, IOException {
+        String authHeader = request.getHeader("Authorization");
+
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.getWriter().write(
+                "{\"message\":\"Unauthorized person. Please login first.\"}");
+            return;
+        }
+
+        String token = authHeader.substring(7);
+        try {
+            if (!jwtService.validateToken(token)) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                return;
+            }
+            String email = jwtService.extractEmail(token);
+            UsernamePasswordAuthenticationToken authentication =
+                new UsernamePasswordAuthenticationToken(email, null, List.of());
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+            chain.doFilter(request, response);
+        } catch (Exception e) {
+            SecurityContextHolder.clearContext();
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        }
+    }
+}
+
+@RestController
+@CrossOrigin(origins = "http://localhost:5173")
+public class EmployeeController {
+    private final EmployeeRepository employeeRepository;
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+
+    public EmployeeController(
+        EmployeeRepository employeeRepository,
+        UserRepository userRepository,
+        PasswordEncoder passwordEncoder,
+        JwtService jwtService
+    ) {
+        this.employeeRepository = employeeRepository;
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity&lt;?&gt; login(@RequestBody Map&lt;String, String&gt; data) {
+        String email = data.get("email");
+        String password = data.get("password");
+        User user = userRepository.findByEmail(email).orElse(null);
+
+        if (user == null || !passwordEncoder.matches(password, user.getPassword())) {
+            return ResponseEntity.status(401)
+                .body("Invalid email or password");
+        }
+
+        String token = jwtService.generateToken(user.getEmail());
+        return ResponseEntity.ok(Map.of(
+            "token", token,
+            "name", user.getName(),
+            "email", user.getEmail()
+        ));
+    }
+
+    @GetMapping("/employees")
+    public List&lt;Employee&gt; getAllEmployees() {
+        return employeeRepository.findAll();
+    }
+
+    @GetMapping("/employees/{id}")
+    public Employee getEmployeeById(@PathVariable Long id) {
+        return employeeRepository.findById(id).orElse(null);
+    }
+
+    @PostMapping("/employees")
+    public Employee createEmployee(@RequestBody Employee employee) {
+        return employeeRepository.save(employee);
+    }
+
+    @DeleteMapping("/employees/{id}")
+    public String deleteEmployee(@PathVariable Long id) {
+        if (employeeRepository.existsById(id)) {
+            employeeRepository.deleteById(id);
+            return "Employee deleted successfully";
+        }
+        return "Employee not found";
+    }
+
+    @PutMapping("/employees/{id}")
+    public Employee updateEmployee(
+        @PathVariable Long id,
+        @RequestBody Employee updatedEmployee
+    ) {
+        Employee existing = employeeRepository.findById(id).orElse(null);
+        if (existing != null) {
+            existing.setName(updatedEmployee.getName());
+            existing.setDepartment(updatedEmployee.getDepartment());
+            existing.setSalary(updatedEmployee.getSalary());
+            return employeeRepository.save(existing);
+        }
+        return null;
+    }
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>SecurityConfig.java</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>package com.example.demo;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import java.util.List;
+
+@Configuration
+public class SecurityConfig {
+    private final MyFilter myFilter;
+
+    public SecurityConfig(MyFilter myFilter) {
+        this.myFilter = myFilter;
+    }
+
+    @Bean
+    public FilterRegistrationBean&lt;MyFilter&gt; filterRegistration(MyFilter filter) {
+        FilterRegistrationBean&lt;MyFilter&gt; registration =
+            new FilterRegistrationBean&lt;&gt;(filter);
+        registration.setEnabled(false);
+        return registration;
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+        throws Exception {
+        http
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/login").permitAll()
+                .anyRequest().authenticated())
+            .addFilterBefore(myFilter,
+                UsernamePasswordAuthenticationFilter.class)
+            .formLogin(form -> form.disable())
+            .httpBasic(basic -> basic.disable());
+        return http.build();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(List.of("http://localhost:5173"));
+        configuration.setAllowedMethods(
+            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(
+            List.of("Authorization", "Content-Type"));
+        configuration.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
+    }
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>Backend run commands</h3>
+        <ol class="steps">
+          <li>
+            <code>cd C:\Users\DELL\Desktop\employee-mgmt-system\backend</code>
+          </li>
+          <li>
+            MySQL running hona zaroori hai aur <code>testDB</code> exist hona
+            chahiye.
+          </li>
+          <li>
+            <code>mvnw.cmd clean package</code> — dependencies download + build.
+          </li>
+          <li><code>mvnw.cmd spring-boot:run</code> — backend start.</li>
+        </ol>
+        <div class="ok">
+          Backend ready hone par terminal mein
+          <code>Started DemoApplication</code> aur port <code>8080</code> dikhna
+          chahiye.
+        </div>
+      </section>
+
+      <section id="frontend">
+        <h2>6. Frontend Files + Code</h2>
+
+        <h3>frontend/package.json</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.1"
+  }
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>vite.config.js</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: { port: 5173 },
+})</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>index.html</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Employee Directory&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+    &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>src/main.jsx</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;,
+)</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>src/api.js</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>import axios from "axios";
+
+const api = axios.create({
+  baseURL: "http://localhost:8080",
+  headers: { "Content-Type": "application/json" },
+});
+
+export default api;</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>src/Login.jsx</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>import { useState } from "react";
+import api from "./api";
+
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = async (e) =&gt; {
+    e.preventDefault();
+    setMessage("");
+    setLoading(true);
+    try {
+      const response = await api.post("/login", { email, password });
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("name", response.data.name);
+      localStorage.setItem("email", response.data.email);
+      setMessage("Login successful!");
+      window.location.href = "/employees";
+    } catch (error) {
+      if (error.response) {
+        setMessage(error.response.data.message || "Invalid email or password");
+      } else {
+        setMessage("Backend server is not responding");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    &lt;div style={styles.container}&gt;
+      &lt;form onSubmit={handleLogin} style={styles.form}&gt;
+        &lt;h2&gt;Login&lt;/h2&gt;
+        &lt;input type="email" placeholder="Enter Email"
+          value={email} onChange={(e) =&gt; setEmail(e.target.value)}
+          required style={styles.input} /&gt;
+        &lt;input type="password" placeholder="Enter Password"
+          value={password} onChange={(e) =&gt; setPassword(e.target.value)}
+          required style={styles.input} /&gt;
+        &lt;button type="submit" disabled={loading} style={styles.button}&gt;
+          {loading ? "Logging in..." : "Login"}
+        &lt;/button&gt;
+        {message &amp;&amp; &lt;p&gt;{message}&lt;/p&gt;}
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}
+
+const styles = {
+  container: {
+    display: "flex", justifyContent: "center", alignItems: "center",
+    minHeight: "100vh", backgroundColor: "#f2f2f2",
+  },
+  form: {
+    backgroundColor: "white", padding: "30px", borderRadius: "10px",
+    width: "300px", boxShadow: "0 0 10px #ccc",
+  },
+  input: {
+    width: "100%", padding: "10px", margin: "10px 0",
+    boxSizing: "border-box",
+  },
+  button: {
+    width: "100%", padding: "10px", backgroundColor: "#2563eb",
+    color: "white", border: "none", cursor: "pointer",
+  },
+};
+
+export default Login;</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>src/App.jsx</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>import { useEffect, useState } from 'react'
+import './App.css'
+import Login from './Login'
+
+const API_URL = 'http://localhost:8080/employees'
+
+const emptyForm = {
+  name: '',
+  department: '',
+  salary: '',
+}
+
+function App() {
+  const [token, setToken] = useState(localStorage.getItem('token'))
+  const [employees, setEmployees] = useState([])
+  const [form, setForm] = useState(emptyForm)
+  const [editingId, setEditingId] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState(null)
+  const [viewingEmployee, setViewingEmployee] = useState(null)
+
+  async function apiRequest(url, options = {}) {
+    const currentToken = localStorage.getItem('token')
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        ...options.headers,
+        Authorization: `Bearer ${currentToken}`,
+        'Content-Type': 'application/json',
+      },
+    })
+    if (res.status === 401) {
+      localStorage.removeItem('token')
+      localStorage.removeItem('name')
+      localStorage.removeItem('email')
+      setToken(null)
+      throw new Error('Session expired. Please login again.')
+    }
+    return res
+  }
+
+  async function loadEmployees() {
+    setLoading(true)
+    setError(null)
+    try {
+      const res = await apiRequest(API_URL)
+      if (!res.ok) {
+        throw new Error(`Could not load employees (${res.status})`)
+      }
+      setEmployees(await res.json())
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() =&gt; {
+    if (token) loadEmployees()
+  }, [token])
+
+  function handleChange(e) {
+    setForm((f) =&gt; ({ ...f, [e.target.name]: e.target.value }))
+  }
+
+  function startEdit(emp) {
+    setEditingId(emp.id)
+    setForm({
+      name: emp.name ?? '',
+      department: emp.department ?? '',
+      salary: emp.salary ?? '',
+    })
+  }
+
+  function cancelEdit() {
+    setEditingId(null)
+    setForm(emptyForm)
+  }
+
+  function openView(emp) {
+    setViewingEmployee(emp)
+  }
+
+  function closeView() {
+    setViewingEmployee(null)
+  }
+
+  useEffect(() =&gt; {
+    if (!viewingEmployee) return
+    function onKeyDown(e) {
+      if (e.key === 'Escape') closeView()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () =&gt; window.removeEventListener('keydown', onKeyDown)
+  }, [viewingEmployee])
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setSaving(true)
+    setError(null)
+    const payload = {
+      name: form.name.trim(),
+      department: form.department.trim(),
+      salary: form.salary === '' ? null : parseFloat(form.salary),
+    }
+    try {
+      const url = editingId ? `${API_URL}/${editingId}` : API_URL
+      const method = editingId ? 'PUT' : 'POST'
+      const res = await apiRequest(url, {
+        method,
+        body: JSON.stringify(payload),
+      })
+      if (!res.ok) {
+        throw new Error(`Save failed (${res.status})`)
+      }
+      cancelEdit()
+      await loadEmployees()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleDelete(id) {
+    if (!window.confirm('Remove this employee?')) return
+    setError(null)
+    try {
+      const res = await apiRequest(`${API_URL}/${id}`, {
+        method: 'DELETE',
+      })
+      if (!res.ok) {
+        throw new Error(`Delete failed (${res.status})`)
+      }
+      setEmployees((list) =&gt; list.filter((e) =&gt; e.id !== id))
+      if (editingId === id) cancelEdit()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('token')
+    localStorage.removeItem('name')
+    localStorage.removeItem('email')
+    setToken(null)
+    setEmployees([])
+  }
+
+  const formatSalary = (value) =&gt; {
+    const n = Number(value)
+    if (Number.isNaN(n)) return '—'
+    return n.toLocaleString(undefined, {
+      style: 'currency',
+      currency: 'USD',
+    })
+  }
+
+  if (!token) {
+    return (
+      &lt;Login
+        onLoginSuccess={() =&gt; setToken(localStorage.getItem('token'))}
+      /&gt;
+    )
+  }
+
+  return (
+    &lt;div className="shell"&gt;
+      &lt;header className="shell-header"&gt;
+        &lt;div className="panel-row"&gt;
+          &lt;div&gt;
+            &lt;h1&gt;Employee Directory&lt;/h1&gt;
+            &lt;p className="subtitle"&gt;Connected to {API_URL}&lt;/p&gt;
+            &lt;p&gt;Welcome, {localStorage.getItem('name')}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;button className="btn-danger" onClick={handleLogout}&gt;
+            Logout
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+
+      &lt;section className="panel"&gt;
+        &lt;h2&gt;{editingId ? 'Edit Employee' : 'Add Employee'}&lt;/h2&gt;
+        &lt;form className="employee-form" onSubmit={handleSubmit}&gt;
+          &lt;label&gt;Name
+            &lt;input name="name" value={form.name}
+              onChange={handleChange} required /&gt;
+          &lt;/label&gt;
+          &lt;label&gt;Department
+            &lt;input name="department" value={form.department}
+              onChange={handleChange} required /&gt;
+          &lt;/label&gt;
+          &lt;label&gt;Salary
+            &lt;input name="salary" type="number" step="0.01" min="0"
+              value={form.salary} onChange={handleChange} required /&gt;
+          &lt;/label&gt;
+          &lt;div className="form-actions"&gt;
+            &lt;button type="submit" className="btn-primary"
+              disabled={saving}&gt;
+              {saving ? 'Saving...' :
+                editingId ? 'Update Employee' : 'Add Employee'}
+            &lt;/button&gt;
+            {editingId &amp;&amp; (
+              &lt;button type="button" className="btn-ghost"
+                onClick={cancelEdit}&gt;Cancel&lt;/button&gt;
+            )}
+          &lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/section&gt;
+
+      {error &amp;&amp; &lt;p className="error-banner"&gt;{error}&lt;/p&gt;}
+
+      &lt;section className="panel"&gt;
+        &lt;div className="panel-row"&gt;
+          &lt;h2&gt;All Employees&lt;/h2&gt;
+          &lt;button className="btn-ghost" onClick={loadEmployees}&gt;
+            Refresh
+          &lt;/button&gt;
+        &lt;/div&gt;
+        {loading ? (
+          &lt;p className="muted"&gt;Loading employees...&lt;/p&gt;
+        ) : employees.length === 0 ? (
+          &lt;p className="muted"&gt;No employees yet. Add the first one above.&lt;/p&gt;
+        ) : (
+          &lt;div className="table-wrap"&gt;
+            &lt;table&gt;
+              &lt;thead&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;
+                &lt;th&gt;Department&lt;/th&gt;&lt;th&gt;Salary&lt;/th&gt;
+                &lt;th&gt;Actions&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+              &lt;tbody&gt;
+                {employees.map((emp) =&gt; (
+                  &lt;tr key={emp.id}
+                    className={editingId === emp.id ? 'row-editing' : ''}&gt;
+                    &lt;td className="muted"&gt;{emp.id}&lt;/td&gt;
+                    &lt;td&gt;{emp.name}&lt;/td&gt;
+                    &lt;td&gt;{emp.department}&lt;/td&gt;
+                    &lt;td&gt;{formatSalary(emp.salary)}&lt;/td&gt;
+                    &lt;td className="row-actions"&gt;
+                      &lt;button className="btn-ghost"
+                        onClick={() =&gt; openView(emp)}&gt;View&lt;/button&gt;
+                      &lt;button className="btn-ghost"
+                        onClick={() =&gt; startEdit(emp)}&gt;Edit&lt;/button&gt;
+                      &lt;button className="btn-danger"
+                        onClick={() =&gt; handleDelete(emp.id)}&gt;Delete&lt;/button&gt;
+                    &lt;/td&gt;
+                  &lt;/tr&gt;
+                ))}
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+        )}
+      &lt;/section&gt;
+
+      {viewingEmployee &amp;&amp; (
+        &lt;div className="modal-overlay" onClick={closeView}&gt;
+          &lt;div className="modal" role="dialog" aria-modal="true"
+            onClick={(e) =&gt; e.stopPropagation()}&gt;
+            &lt;div className="modal-header"&gt;
+              &lt;h2&gt;{viewingEmployee.name}&lt;/h2&gt;
+              &lt;button className="modal-close" onClick={closeView}
+                aria-label="Close"&gt;×&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;dl className="modal-details"&gt;
+              &lt;dt&gt;ID&lt;/dt&gt;&lt;dd&gt;{viewingEmployee.id}&lt;/dd&gt;
+              &lt;dt&gt;Name&lt;/dt&gt;&lt;dd&gt;{viewingEmployee.name}&lt;/dd&gt;
+              &lt;dt&gt;Department&lt;/dt&gt;
+              &lt;dd&gt;{viewingEmployee.department}&lt;/dd&gt;
+              &lt;dt&gt;Salary&lt;/dt&gt;
+              &lt;dd&gt;{formatSalary(viewingEmployee.salary)}&lt;/dd&gt;
+            &lt;/dl&gt;
+            &lt;div className="modal-actions"&gt;
+              &lt;button className="btn-primary" onClick={() =&gt; {
+                startEdit(viewingEmployee)
+                closeView()
+              }}&gt;Edit Employee&lt;/button&gt;
+              &lt;button className="btn-ghost"
+                onClick={closeView}&gt;Close&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      )}
+    &lt;/div&gt;
+  )
+}
+
+export default App</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>src/App.css</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>.shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+.shell-header h1 {
+  font-size: 28px;
+  font-weight: 650;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 0 0 32px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.panel h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.panel-row h2 { margin: 0; }
+.employee-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+.employee-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.employee-form input {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--page);
+}
+.employee-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+}
+button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  border-radius: 7px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #234d72; }
+.btn-primary:disabled { opacity: 0.6; cursor: default; }
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+.btn-danger {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--danger);
+}
+.btn-danger:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger-soft);
+}
+.error-banner {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #f0c9bc;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+.muted { color: var(--ink-soft); font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+thead th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-size: 12px;
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tr.row-editing { background: var(--accent-soft); }
+.row-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+@media (max-width: 640px) {
+  .employee-form { grid-template-columns: 1fr; }
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 22, 29, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 50;
+}
+.modal {
+  background: var(--surface);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  box-shadow: 0 20px 48px rgba(17, 22, 29, 0.22);
+}
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.modal-header h2 {
+  font-size: 19px;
+  font-weight: 650;
+  margin: 0;
+}
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-soft);
+  padding: 2px 6px;
+}
+.modal-close:hover { color: var(--ink); }
+.modal-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  row-gap: 10px;
+  margin: 0 0 24px;
+}
+.modal-details dt {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.modal-details dd {
+  margin: 0;
+  font-size: 14px;
+  text-align: right;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>src/index.css</h3>
+        <details>
+          <summary>Full code</summary>
+          <div>
+            <pre><code>:root {
+  --ink: #1c2430;
+  --ink-soft: #5b6472;
+  --line: #dde1e7;
+  --surface: #ffffff;
+  --page: #f3f5f8;
+  --accent: #2a5d8a;
+  --accent-soft: #e8f0f8;
+  --danger: #b3432b;
+  --danger-soft: #fbece7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}</code><button class="copy">Copy</button></pre>
+          </div>
+        </details>
+
+        <h3>Frontend run commands</h3>
+        <ol class="steps">
+          <li>
+            <code>cd C:\Users\DELL\Desktop\employee-mgmt-system\frontend</code>
+          </li>
+          <li><code>npm install</code></li>
+          <li><code>npm run dev</code></li>
+          <li>
+            Browser mein terminal ka URL open karein, normally
+            <code>http://localhost:5173</code>
+          </li>
+        </ol>
+      </section>
+
+      <section id="run">
+        <h2>7. Complete Run Sequence</h2>
+        <ol class="steps">
+          <li>MySQL Server start karein.</li>
+          <li>SQL section ka database/table/seed SQL run karein.</li>
+          <li>
+            <code>backend/application.properties</code> mein password update
+            karein.
+          </li>
+          <li>
+            Backend terminal: <code>cd backend</code>, phir
+            <code>mvnw.cmd spring-boot:run</code>.
+          </li>
+          <li>
+            Backend health check: browser mein
+            <code>http://localhost:8080/login</code> open na karein; GET login
+            unauthorized ho sakta hai. Better API check curl se karein.
+          </li>
+          <li>
+            Frontend terminal: <code>cd frontend</code>,
+            <code>npm install</code>, <code>npm run dev</code>.
+          </li>
+          <li><code>http://localhost:5173</code> open karein.</li>
+        </ol>
+
+        <h3>API test with curl</h3>
+        <pre><code>curl -X POST http://localhost:8080/login ^
+  -H "Content-Type: application/json" ^
+  -d "{\"email\":\"admin@example.com\",\"password\":\"password\"}"</code><button class="copy">Copy</button></pre>
+        <p>
+          Response mein JWT token milega. Employee API test ke liye token
+          replace karein:
+        </p>
+        <pre><code>curl http://localhost:8080/employees ^
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</code><button class="copy">Copy</button></pre>
+      </section>
+
+      <section id="output">
+        <h2>8. Expected Output</h2>
+        <h3>Backend terminal output</h3>
+        <div class="output">
+          <code
+            >Tomcat started on port 8080 (http)<br />
+            Started DemoApplication in ... seconds</code
+          >
+        </div>
+
+        <h3>Frontend terminal output</h3>
+        <div class="output">
+          <code
+            >VITE ready<br />
+            Local: http://localhost:5173/</code
+          >
+        </div>
+
+        <h3>Browser output</h3>
+        <ol>
+          <li>Login page dikhegi.</li>
+          <li>
+            <code>admin@example.com</code> aur password
+            <code>password</code> enter karein.
+          </li>
+          <li>Login success ke baad Employee Directory page dikhega.</li>
+          <li>
+            Page par <strong>Add Employee</strong> form, employee table,
+            <strong>View</strong>, <strong>Edit</strong>,
+            <strong>Delete</strong>, <strong>Refresh</strong> aur
+            <strong>Logout</strong> buttons honge.
+          </li>
+        </ol>
+
+        <h3>Login Page Output in Browser : </h3>
+        <br />
+        <img
+          src="output1.png"
+          style="border-radius: 20px"
+          width="100%"
+          alt="Output Image"
+        />
+        <h3>Employee CRUD Page Output in Browser : </h3>
+        <br />
+
+        <img
+          src="output2.png"
+          style="border-radius: 20px"
+          width="100%"
+          alt="Output Image"
+        />
+        <h3>CRUD expected</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Request</th>
+              <th>Expected result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Login</td>
+              <td>POST /login</td>
+              <td>JWT token + name + email</td>
+            </tr>
+            <tr>
+              <td>List</td>
+              <td>GET /employees</td>
+              <td>Employee array</td>
+            </tr>
+            <tr>
+              <td>Create</td>
+              <td>POST /employees</td>
+              <td>New employee JSON</td>
+            </tr>
+            <tr>
+              <td>Update</td>
+              <td>PUT /employees/{id}</td>
+              <td>Updated employee JSON</td>
+            </tr>
+            <tr>
+              <td>Delete</td>
+              <td>DELETE /employees/{id}</td>
+              <td>Success text</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="troubleshoot">
+        <h2>9. Troubleshooting</h2>
+        <h3>Access denied for MySQL user</h3>
+        <p>
+          <code>application.properties</code> mein username/password correct
+          karein. MySQL user ko <code>testDB</code> access dein.
+        </p>
+
+        <h3>Unknown database testDB</h3>
+        <p>
+          SQL section ka <code>CREATE DATABASE IF NOT EXISTS testDB;</code> run
+          karein.
+        </p>
+
+        <h3>Port 8080 already in use</h3>
+        <pre><code>netstat -ano | findstr :8080
+tasklist /FI "PID eq YOUR_PID"</code><button class="copy">Copy</button></pre>
+        <p>
+          Running process ko band karein, ya application.properties mein
+          <code>server.port=9090</code> set kar ke frontend API URL bhi 9090
+          karein.
+        </p>
+
+        <h3>CORS error</h3>
+        <p>
+          Frontend URL exactly <code>http://localhost:5173</code> hona chahiye.
+          Backend SecurityConfig aur Controller dono CORS allow karte hain.
+        </p>
+
+        <h3>401 Unauthorized</h3>
+        <p>
+          Login dobara karein. Token localStorage mein save hona chahiye aur
+          employee request mein <code>Authorization: Bearer TOKEN</code> header
+          jana chahiye.
+        </p>
+
+        <h3>Login invalid</h3>
+        <p>
+          Seed SQL use karein. Email <code>admin@example.com</code>, password
+          <code>password</code>. Database mein user row exist hona chahiye.
+        </p>
+
+        <h3>Frontend npm error</h3>
+        <pre><code>cd frontend
+npm install
+npm run dev</code><button class="copy">Copy</button></pre>
+      </section>
+
+      <section>
+        <h2>10. Security Note</h2>
+        <p>
+          Current project ka JWT secret aur database password source code mein
+          hai. Learning/demo ke liye chalta hai, lekin production mein:
+        </p>
+        <ul>
+          <li>JWT secret environment variable se read karein.</li>
+          <li>MySQL password environment variable se read karein.</li>
+          <li>Passwords BCrypt hash ke saath store karein.</li>
+          <li>Git mein credentials commit na karein.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>Employee Management System - Full Setup Guide</footer>
+
+    <script>
+      document.querySelectorAll(".copy").forEach(function (button) {
+        button.addEventListener("click", async function () {
+          var code = button.parentElement.querySelector("code").innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "Copied";
+            setTimeout(function () {
+              button.textContent = "Copy";
+            }, 1200);
+          } catch (error) {
+            button.textContent = "Select text";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
